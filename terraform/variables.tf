@@ -35,26 +35,20 @@ variable "mcp_inspector_callback_urls" {
   ]
 }
 
-variable "test_users" {
-  description = "テストユーザー定義。keyはユーザーの識別名、departmentの値がACL判定の主体(subject)としてそのまま使われる。"
-  type = map(object({
-    email      = string
-    department = string
-  }))
-  default = {
-    finance_user = {
-      email      = "finance-user@example.com"
-      department = "finance"
-    }
-    marketing_user = {
-      email      = "marketing-user@example.com"
-      department = "marketing"
-    }
-  }
-}
+variable "shared_user_ids" {
+  description = "既存の共通DBユーザー3人のAuth0 user_id。テナント管理元で本人とIDの対応を照合して渡す。"
+  type = object({
+    gouki = string
+    cammy = string
+    vega  = string
+  })
+  nullable = false
 
-variable "test_user_password" {
-  description = "テストユーザー共通の初期パスワード(デモ用)。Auth0のパスワードポリシーを満たす値を指定。"
-  type        = string
-  sensitive   = true
+  validation {
+    condition = (
+      length(distinct(values(var.shared_user_ids))) == 3 &&
+      alltrue([for id in values(var.shared_user_ids) : can(regex("^auth0[|][a-zA-Z0-9_-]+$", id))])
+    )
+    error_message = "DBユーザーごとに異なるAuth0 IDが必要です。"
+  }
 }

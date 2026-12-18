@@ -12,8 +12,3 @@ output "mcp_resource_identifier" {
   description = "Kong側 ai-mcp-oauth2 の config.resource と一致させる値(確認用)。"
   value       = var.mcp_resource_identifier
 }
-
-output "test_user_emails" {
-  description = "作成したテストユーザーのメールアドレス一覧(ログイン確認用)。"
-  value       = { for k, v in auth0_user.test_user : k => v.email }
-}
