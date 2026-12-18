@@ -10,7 +10,7 @@ Kong Gatewayの3.12で登場したMCP Proxy及びAI MCP OAuth2プラグインの
 利用するサンプル環境によっては、Docker Composeでゲートウェイを立ち上げる前に外部サービス側の準備が必要です。
 
 - [OpenWeather](/weather.md)を試す場合: OpenWeatherMapのAPIキーの発行が必要（詳細は[weather.mdの事前準備](/weather.md#事前準備---openweatherのapiキーの取得)を参照）。
-- [MCP ACL with OIDC](/mcp-acl-with-oidc.md)を試す場合: Auth0の無料テナント作成、およびTerraform実行用M2Mアプリケーションの発行が必要（詳細は[mcp-acl-with-oidc.mdの事前準備](/mcp-acl-with-oidc.md#事前準備---auth0テナント作成)を参照）。
+- [MCP ACL with OIDC](/mcp-acl-with-oidc.md)を試す場合: Auth0の専用テナント、共通DBユーザー3人、Terraform実行用M2Mアプリケーションが必要（詳細は[mcp-acl-with-oidc.mdの事前準備](/mcp-acl-with-oidc.md#事前準備---auth0テナント作成)を参照）。
 
 [Transactions](/transactions.md)のみを試す場合は追加の事前準備は不要です。
 

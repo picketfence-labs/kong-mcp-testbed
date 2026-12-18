@@ -4,7 +4,13 @@
 auth0_domain                  = "dev-xxxxxxx.us.auth0.com"
 auth0_terraform_client_id     = "REPLACE_WITH_M2M_CLIENT_ID"
 auth0_terraform_client_secret = "REPLACE_WITH_M2M_CLIENT_SECRET"
-test_user_password            = "REPLACE_WITH_STRONG_PASSWORD"
+
+# 対象テナントで共通ユーザーのIDを確認する。値をGitへ登録しない。
+shared_user_ids = {
+  gouki = "REPLACE_WITH_GOUKI_ID"
+  cammy = "REPLACE_WITH_CAMMY_ID"
+  vega  = "REPLACE_WITH_VEGA_ID"
+}
 
 # 以下はデフォルト値のままで問題なければ省略可
 # mcp_resource_identifier = "http://localhost:8000/accounts/mcp"
